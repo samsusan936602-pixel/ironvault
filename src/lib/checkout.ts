@@ -1,4 +1,4 @@
-import { products } from "@/data/products";
+import { products } from "@/lib/catalog";
 import { siteConfig } from "@/config/site";
 
 export type CheckoutItemInput = {

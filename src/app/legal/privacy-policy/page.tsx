@@ -36,7 +36,7 @@ export default function PrivacyPolicyPage() {
       <h2>3. How We Share Your Information</h2>
       <p>We do not sell your personal data. We may share information with:</p>
       <ul>
-        <li><strong>Service Providers:</strong> Payment processors (Stripe, PayPal), shipping carriers (USPS, UPS, FedEx), email service providers, analytics providers</li>
+        <li><strong>Service Providers:</strong> Payment processors, shipping carriers (USPS, UPS, FedEx), email service providers, analytics providers</li>
         <li><strong>Legal Authorities:</strong> When required by law, court order, or to protect our rights</li>
         <li><strong>Business Transfers:</strong> In connection with a merger, acquisition, or sale of assets</li>
       </ul>

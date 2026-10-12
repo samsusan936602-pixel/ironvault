@@ -11,7 +11,7 @@ export default function CartPage() {
   const { items, removeItem, updateQuantity, getSubtotal, clearCart } = useCartStore();
   const subtotal = getSubtotal();
   const shipping = subtotal >= 99 ? 0 : 7.95;
-  const tax = subtotal * 0.0725;
+  const tax = 0;
   const total = subtotal + shipping + tax;
 
   if (items.length === 0) {
@@ -74,14 +74,14 @@ export default function CartPage() {
             <div className="space-y-3 mb-6">
               <div className="flex justify-between text-sm"><span className="text-[#A1A1A6]">Subtotal</span><span className="text-[#E5E5E7]">{formatPrice(subtotal)}</span></div>
               <div className="flex justify-between text-sm"><span className="text-[#A1A1A6]">Shipping</span><span className="text-[#E5E5E7]">{shipping === 0 ? "FREE" : formatPrice(shipping)}</span></div>
-              <div className="flex justify-between text-sm"><span className="text-[#A1A1A6]">Tax (7.25%)</span><span className="text-[#E5E5E7]">{formatPrice(tax)}</span></div>
+              <div className="flex justify-between text-sm"><span className="text-[#A1A1A6]">Tax</span><span className="text-[#E5E5E7]">{formatPrice(tax)}</span></div>
               <div className="divider-metal" />
               <div className="flex justify-between"><span className="text-sm uppercase tracking-wider text-[#A1A1A6]">Total</span><span className="font-display text-2xl text-[#FF6B1A]">{formatPrice(total)}</span></div>
             </div>
             {subtotal < 99 && (
               <p className="text-xs text-[#FFC107] mb-4">Add {formatPrice(99 - subtotal)} more for FREE shipping!</p>
             )}
-            <Button href="/checkout" size="lg" fullWidth className="glow-cta mb-3">Checkout <ArrowRight size={18} /></Button>
+            <a href="/checkout" className="btn-industrial bg-[#FF6B1A] text-white px-8 py-4 w-full flex items-center justify-center gap-2 glow-cta mb-3">Checkout <ArrowRight size={18} /></a>
             <Link href="/shop/rider-essentials" className="block text-center text-xs text-[#A1A1A6] hover:text-[#E5E5E7] uppercase tracking-wider transition-colors">Continue Shopping</Link>
           </div>
         </div>

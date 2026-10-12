@@ -32,6 +32,7 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
       image: product.images[0],
       quantity: 1,
       sku: product.sku,
+      variant: product.variants[0]?.options[0] ? { name: product.variants[0].name, value: product.variants[0].options[0].value } : undefined,
     });
     showToast(`Added ${product.name} to cart`);
   };

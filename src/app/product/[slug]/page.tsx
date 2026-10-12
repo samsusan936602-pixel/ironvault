@@ -4,7 +4,7 @@ import { useParams } from "next/navigation";
 import Link from "next/link";
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { getProductBySlug, products } from "@/data/products";
+import { getProductBySlug, products } from "@/lib/catalog";
 import { ProductCard } from "@/components/product/ProductCard";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
@@ -57,7 +57,7 @@ export default function ProductPage() {
       quantity,
       sku: product.sku,
       variant: selectedVariant
-        ? { name: selectedVariant.name, value: selectedVariant.options.find((o) => o.value === variants[selectedVariant.id])?.name || "" }
+        ? { name: selectedVariant.name, value: variants[selectedVariant.id] }
         : undefined,
     });
     showToast(`Added ${quantity} × ${product.name} to cart`);

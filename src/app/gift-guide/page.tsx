@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { getGiftProducts } from "@/data/products";
+import { getGiftProducts } from "@/lib/catalog";
 import { ProductCard } from "@/components/product/ProductCard";
 import { RevealOnScroll } from "@/components/animations/RevealOnScroll";
 import { Button } from "@/components/ui/Button";

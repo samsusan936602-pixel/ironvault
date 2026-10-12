@@ -22,7 +22,7 @@ export default function TermsOfServicePage() {
         <li>We reserve the right to refuse or cancel any order at our discretion.</li>
         <li>Prices are displayed in U.S. Dollars (USD) and are subject to change without notice.</li>
         <li>Colorado sales tax (2.9% state rate plus applicable local jurisdiction taxes) will be applied to orders shipped to Colorado addresses.</li>
-        <li>Payment is processed securely at checkout via our payment partners (Stripe, PayPal, Apple Pay).</li>
+        <li>Payment is processed securely at checkout via our payment partners.</li>
       </ul>
 
       <h2>4. Shipping and Returns</h2>

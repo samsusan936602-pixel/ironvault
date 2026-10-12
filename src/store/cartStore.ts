@@ -3,6 +3,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { CartItem } from "@/types";
+import { refreshCartPrices } from "@/lib/cart-pricing";
 
 interface CartState {
   items: CartItem[];
@@ -23,8 +24,9 @@ export const useCartStore = create<CartState>()(
     (set, get) => ({
       items: [],
       isOpen: false,
-      addItem: (item) => {
-        const items = get().items;
+      addItem: (input) => {
+        const item = refreshCartPrices([input])[0];
+        const items = refreshCartPrices(get().items);
         const existing = items.find(
           (i) => i.productId === item.productId && i.variant?.value === item.variant?.value
         );
@@ -62,6 +64,17 @@ export const useCartStore = create<CartState>()(
       getTotalItems: () => get().items.reduce((sum, i) => sum + i.quantity, 0),
       getSubtotal: () => get().items.reduce((sum, i) => sum + i.price * i.quantity, 0),
     }),
-    { name: "ironvault-cart" }
+    {
+      name: "ironvault-cart",
+      skipHydration: true,
+      merge: (persisted, current) => {
+        const saved = persisted as Partial<CartState> | undefined;
+        return {
+          ...current,
+          items: Array.isArray(saved?.items) ? refreshCartPrices(saved.items) : current.items,
+          isOpen: saved?.isOpen === true,
+        };
+      },
+    }
   )
 );

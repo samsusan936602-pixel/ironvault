@@ -48,7 +48,7 @@ export default function ShippingPolicyPage() {
       <p>If you need to change your shipping address, please contact us within 12 hours of placing your order. We cannot guarantee address changes after the order has entered fulfillment.</p>
 
       <h2>9. Sales Tax</h2>
-      <p>Sales tax is calculated automatically at checkout based on the shipping address and applicable tax rules.</p>
+      <p>The sales tax amount currently charged at checkout is $0.00. Your order summary shows all charges before you pay.</p>
 
       <h2>10. Contact</h2>
       <p>

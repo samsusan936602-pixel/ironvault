@@ -30,7 +30,7 @@ export default function CookiePolicyPage() {
       <h2>3. Third-Party Cookies</h2>
       <p>We use services from third-party providers who may set cookies on your device:</p>
       <ul>
-        <li><strong>Stripe/PayPal:</strong> For secure payment processing</li>
+        <li><strong>Payment services:</strong> For secure payment processing</li>
         <li><strong>Google Analytics:</strong> For website analytics</li>
         <li><strong>Meta (Facebook/Instagram):</strong> For advertising and social media integration</li>
         <li><strong>Google Ads:</strong> For remarketing and ad measurement</li>

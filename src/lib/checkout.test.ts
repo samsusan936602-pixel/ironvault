@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { products } from "@/lib/catalog";
 import { getShippingRates, normalizeCheckoutItems, toCents } from "./checkout";
 
 test("converts USD amounts to exact cents", () => {
@@ -23,4 +24,18 @@ test("resolves products and pricing from the server catalog", () => {
   assert.equal(items[0].quantity, 3);
   assert.equal(items[0].price, 24.95);
   assert.throws(() => normalizeCheckoutItems([{ productId: "missing", quantity: 1 }]), /unavailable/);
+});
+
+
+test("every catalog product and variant can be purchased at its catalog price", () => {
+  for (const product of products) {
+    assert.equal(normalizeCheckoutItems([{ productId: product.id, quantity: 1 }])[0].price, product.price);
+    for (const variant of product.variants) {
+      for (const option of variant.options) {
+        const item = normalizeCheckoutItems([{ productId: product.id, quantity: 1, variant: { name: variant.name, value: option.value } }])[0];
+        assert.equal(item.price, product.price);
+        assert.equal(item.variant?.value, option.value);
+      }
+    }
+  }
 });

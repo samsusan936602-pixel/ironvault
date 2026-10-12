@@ -94,9 +94,9 @@ export function CartDrawer() {
                   <span className="font-display text-2xl text-[#E5E5E7]">{formatPrice(subtotal)}</span>
                 </div>
                 <p className="text-xs text-[#8E8E93]">Shipping and taxes calculated at checkout</p>
-                <Link href="/checkout" onClick={closeCart} className="btn-industrial bg-[#FF6B1A] text-white hover:bg-[#E55A0F] w-full px-8 py-4 rounded-sm text-sm uppercase tracking-wider glow-cta text-center block">
+                <a href="/checkout" onClick={closeCart} className="btn-industrial bg-[#FF6B1A] text-white hover:bg-[#E55A0F] w-full px-8 py-4 rounded-sm text-sm uppercase tracking-wider glow-cta text-center block">
                   Checkout
-                </Link>
+                </a>
                 <button onClick={closeCart} className="w-full text-xs text-[#A1A1A6] hover:text-[#E5E5E7] uppercase tracking-wider transition-colors">
                   Continue Shopping
                 </button>

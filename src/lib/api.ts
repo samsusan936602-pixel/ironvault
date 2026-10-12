@@ -35,11 +35,7 @@ export const api = {
     logout: () => fetchAPI<void>("/auth/logout", { method: "POST" }),
     me: () => fetchAPI<User>("/auth/me"),
   },
-  checkout: {
-    createSession: (data: { items: CartItem[]; shipping: unknown; payment: unknown }) =>
-      fetchAPI<{ sessionId: string; url: string }>("/checkout/sessions", { method: "POST", body: JSON.stringify(data) }),
-  },
 };
 
 // Re-export types
-import type { Product, Cart, User, CartItem } from "@/types";
+import type { Product, Cart, User } from "@/types";

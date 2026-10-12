@@ -3,7 +3,7 @@
 import { useParams, useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import { categories } from "@/config/site";
-import { getProductsByCategory, getProductsBySubcategory } from "@/data/products";
+import { getProductsByCategory, getProductsBySubcategory } from "@/lib/catalog";
 import { ProductCard } from "@/components/product/ProductCard";
 import { RevealOnScroll } from "@/components/animations/RevealOnScroll";
 import { useState, useMemo } from "react";

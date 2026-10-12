@@ -1,0 +1,15 @@
+[Unit]
+Description=Reconcile storefront payment states and notification retries
+After=network-online.target ironvault.service
+
+[Service]
+Type=oneshot
+User=ironvault
+Group=ironvault
+WorkingDirectory=/var/www/ironvault
+Environment=NODE_ENV=production
+EnvironmentFile=/etc/ironvault/payments.env
+UMask=0077
+ExecStart=/usr/local/bin/node --conditions=react-server --import tsx scripts/reconcile-payments.ts
+TimeoutStartSec=240
+

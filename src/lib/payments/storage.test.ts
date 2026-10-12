@@ -1,0 +1,34 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { createHmac } from 'node:crypto';
+import { createOrder, claimPayment, readOrder, db } from './store';
+import { validSignature, ownedOrder } from './service';
+process.env.PAYMENT_DATA_DIR = mkdtempSync(join(tmpdir(), 'payments-test-'));
+const address = { firstName: 'Test', lastName: 'Buyer', address: '100 Test St', city: 'Test', state: 'CA', zip: '90001', country: 'US' };
+test('atomic order claiming prevents replay and enforces owner capability', () => {
+  const { order, accessToken } = createOrder({ subtotal: 2495, shipping: 795, tax: 0, total: 3290, email: 'test@example.invalid', billing: address, delivery: address, items: [] });
+  assert.equal(claimPayment(order), true);
+  assert.equal(claimPayment(order), false);
+  assert.equal(readOrder(order.id)?.state, 'pending');
+  assert.equal(ownedOrder(new Request('https://example.invalid'), order.id), null);
+  assert.equal(ownedOrder(new Request('https://example.invalid', { headers: { 'x-order-access': accessToken } }), order.id)?.id, order.id);
+  assert.ok(db().prepare('SELECT 1').get());
+});
+test('webhooks verify exact raw bytes and hexadecimal signature keys', () => {
+  process.env.AUTHORIZENET_WEBHOOK_KEY_ENCODING = 'hex';
+  const secret = 'ab'.repeat(64); process.env.AUTHORIZENET_WEBHOOK_SIGNATURE_KEY = secret;
+  const body = Buffer.from('{"notificationId":"test"}');
+  const signature = 'sha512=' + createHmac('sha512', Buffer.from(secret, 'hex')).update(body).digest('hex');
+  assert.equal(validSignature(body, signature), true);
+  assert.equal(validSignature(body, signature.toUpperCase()), true);
+  assert.equal(validSignature(Buffer.from(body.toString() + ' '), signature), false);
+  assert.equal(validSignature(body, 'sha512=invalid'), false);
+  assert.equal(validSignature(body, null), false);
+  process.env.AUTHORIZENET_WEBHOOK_KEY_ENCODING = 'utf8';
+  const textSignature = 'sha512=' + createHmac('sha512', secret).update(body).digest('hex');
+  assert.equal(validSignature(body, textSignature), true);
+  assert.equal(validSignature(body, signature), false);
+});
